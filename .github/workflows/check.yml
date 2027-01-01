@@ -1,0 +1,31 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install stable --profile minimal --component clippy
+      - run: cargo clippy --release --all-targets --locked -- -D clippy::correctness -D clippy::suspicious
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      # The download script runs in the PowerShell every Windows has. It stumbles over things newer ones take.
+      - shell: powershell
+        run: |
+          $errors = $null
+          [Management.Automation.Language.Parser]::ParseFile("$PWD\scripts\update-soloist.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors; exit 1 }
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: npm install --no-save --no-package-lock playwright@1.61.1 && npx playwright install --with-deps chromium
+      - run: node tests/page.mjs

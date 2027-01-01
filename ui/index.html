@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.scdn.co https://*.spotifycdn.com; style-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>lucid</title>
+<link rel="preload" href="font1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="universe" aria-hidden="true">
+  <div class="nebula"></div><div class="dust"></div><div class="dust near"></div>
+  <i class="meteor"></i><i class="meteor second"></i>
+</div>
+<div class="app">
+<header>
+  <button class="brand" data-act="home" title="lucid" aria-label="Home">lucid</button>
+  <button class="icon mobileLibrary" data-act="library" data-i="library" title="Your Library"></button>
+  <div class="history"><button class="icon" data-act="back" data-i="back" title="Back"></button><button class="icon" data-act="forward" data-i="forward" title="Forward"></button></div>
+  <label class="search"><span data-i="search"></span><input id="search" autocomplete="off" spellcheck="false" placeholder="Search songs, artists, or albums" aria-label="Search songs, artists, or albums"><kbd>Ctrl</kbd><kbd>K</kbd><button hidden class="icon" data-act="clear" data-i="close" title="Clear search"></button></label>
+  <div class="windows">
+    <button class="icon" data-act="settings" data-i="gear" title="Settings"></button>
+    <button class="icon" data-act="minimise" data-i="minus" title="Minimise"></button>
+    <button class="icon" data-act="maximise" data-i="square" title="Maximise"></button>
+    <button class="icon" data-act="close" data-i="close" title="Close"></button>
+  </div>
+</header>
+<div class="windows" id="corner">
+  <button class="icon" data-act="minimise" data-i="minus" title="Minimise"></button>
+  <button class="icon" data-act="maximise" data-i="square" title="Maximise"></button>
+  <button class="icon" data-act="close" data-i="close" title="Close"></button>
+</div>
+<main>
+  <div class="scrim" data-act="dismiss"></div>
+  <aside class="panel library">
+    <div class="section-title"><span data-i="library"></span><h2>Your Library</h2></div>
+    <nav class="tabs" aria-label="Library filters"><button data-tab="playlists">Playlists</button><button data-tab="albums">Albums</button><button data-tab="artists">Artists</button></nav>
+    <div id="libraryItems" class="scroll"></div>
+  </aside>
+  <section class="panel collection" aria-label="Selected collection">
+    <div id="hero" class="hero">
+      <div id="art" class="art"></div>
+      <div class="heroText"><div id="kind"></div><h1 id="heading"></h1><div id="meta"></div></div>
+    </div>
+    <div class="tools">
+      <button class="circle" id="playlistPlay" data-act="playlist" title="Play"></button>
+      <button data-act="shuffle" title="Shuffle" class="icon" data-i="shuffle"></button>
+      <button data-act="more" title="More" class="icon" data-i="more"></button>
+      <div class="filter"><input placeholder="Filter songs" aria-label="Filter songs" id="filter" tabindex="-1"><button class="icon" data-act="filter" title="Find in list" data-i="search"></button></div>
+      <button class="view" data-act="view" title="Change view or sort order"><span id="viewLabel">List</span><span data-i="list"></span></button>
+    </div>
+    <div class="tableHead trackGrid">
+      <button data-sort="Order" title="Original order">#</button><button data-sort="name">Title</button><button class="album" data-sort="album">Album</button><button data-sort="duration_ms" data-i="clock" title="Sort by duration"></button>
+    </div>
+    <div class="trackFrame"><div class="scroll" id="tracks"></div></div>
+  </section>
+  <aside class="panel playing" id="right">
+    <div class="section-title"><h2 id="rightTitle">Now Playing</h2><button class="icon" data-act="hideRight" title="Hide panel" data-i="down"></button></div>
+    <div class="scroll" id="queue"></div>
+  </aside>
+</main>
+<footer>
+  <button class="now" data-act="showPlaying" title="Now Playing"><span id="smallArt"></span><span id="smallInfo" class="pair"></span></button>
+  <div class="transport">
+    <div class="controls">
+      <button class="icon" data-act="shuffle" title="Shuffle" data-i="shuffle"></button>
+      <button class="icon" data-act="prev" title="Previous song" data-i="prev"></button>
+      <button class="circle" id="play" data-act="play" title="Play"></button>
+      <button class="icon" data-act="next" title="Next song" data-i="next"></button>
+      <button class="icon" data-act="repeat" title="Repeat" data-i="repeat"></button>
+    </div>
+    <div class="timeline"><time id="elapsed">0:00</time><input id="progress" aria-label="Song position" type="range" min="0" step="100" max="1" value="0"><time id="duration">0:00</time></div>
+  </div>
+  <div class="utilities">
+    <button class="icon" data-act="info" title="Track details" data-i="info"></button>
+    <button class="icon" data-act="queue" title="Queue" data-i="queue"></button>
+    <div class="volume"><button class="icon" id="volumeIcon" data-act="mute" title="Mute" data-i="volume"></button><input aria-label="Volume" id="volume" type="range" min="0" max="100" value="50"></div>
+    <button class="icon" id="expand" data-act="focus" title="Focus mode" data-i="expand"></button>
+  </div>
+</footer>
+</div>
+<div id="edges" aria-hidden="true"><i data-edge="n"></i><i data-edge="s"></i><i data-edge="w"></i><i data-edge="e"></i><i data-edge="nw"></i><i data-edge="ne"></i><i data-edge="sw"></i><i data-edge="se"></i></div>
+<dialog id="modal"></dialog>
+<div class="popover" id="menu" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
