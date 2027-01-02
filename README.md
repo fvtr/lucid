@@ -78,4 +78,4 @@ cargo build --release
 
 MIT. the fonts are inter and poppins ([OFL](ui/fonts-OFL.txt)). soloist isn't in here and isn't mine, spotify's terms apply to it.
 
-lucid isn't made, checked or supported by spotify. songs, covers and sound come from spotify. written with claude, which is named in every commit.
+lucid isn't made, checked or supported by spotify. songs, covers and sound come from spotify.
